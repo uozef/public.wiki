@@ -40,6 +40,15 @@ Example:
 
 ##
 
+## SignIn ##
+HTTP GET <App Server>/SignIn/{emailId}/{password}
+
+Example:
+ `http://mexuz.com:8080/Tradiz/api//SignIn/emailId@tet.com/fdfd`
+
+
+##
+
 
 ## Send SMS auth-code to validate a mobile number ##
 To validate a mobile number,  first you need to call this API and this will SMS a 4 digit code to mobile number 
@@ -56,15 +65,6 @@ Example
 `http://www.mexuz.com:8080/Tradiz/api/VerifyMobilePhone/0416587458/8851`
 ##
 
-
-## Search Skill Keywords ##
-
-`
-HTTP GET /SearchKeywords/{keyword}
-`
-
-Example :
-`http://www.mexuz.com:8080/Tradiz/api/SearchKeywords/paint`
 
 
 ***
@@ -164,20 +164,7 @@ Please note , if you set "isTradesman":false , this user won't be listed in the 
 
 
 
-## Get Tradees ##
- get top {limit} tradees within {radius} KM of user location, {default} sort is used if no sort column is provided 
 
-`HTTP GET <server>/GetTradees/{userLat}/{userLong}/{radius}/{searchPhrase}/{columns}/{sort}/{limit}/{offset}?{filter}`
-
-Example:
-to get top 10 tradees within 10.0 KM of the location below who they have roof in their profile keywords you can call : 
-
-`http://www.mexuz.com:8080/Tradiz/api/GetTradees/-33.7327400/151.1470990/10.0/roof/*/default/10/0?1=1`
-***
-
-filter could be like 'availability<10 and availability>5' 
-
-***
 ## Get Feedback Summary ## 
 HTTP GET <App server >/GetFeedbackSummary/{tradeeId}
 
@@ -199,22 +186,8 @@ Example
 ***
 
 
-## Get Favorite Tradees for user ## 
 
-`HTTP GET <application path>/GetFavorites/{userId}`
 
-Example : 
-`http://www.mexuz.com:8080/Tradiz/api/GetFavorites/1`
-
-***
-## Save Favorite  ##
-`HTTP GET <application path>/SaveFavorite/{userId}/{tradeeId}`
-
-Example : 
-
-`http://www.mexuz.com:8080/Tradiz/api/SaveFavorite/1/1`
-
-***
 ##    Get Current User Id ##
 
 This method retrieves current user's ID by passing UUID to it 
@@ -228,15 +201,7 @@ Example
 
 ***
 
-## Get Work History ##
-`HTTP GET /GetWorkHistory/{tradeeId}`
-This call will return all jobs who are awarded to the TradeeId ordered by started date, this will be used to render work history page. 
 
-Example:
-
-`http://www.mexuz.com:8080/Tradiz/api/GetWorkHistory/1`
-
-***
 
 
 
@@ -270,13 +235,6 @@ HTTP POST /RequestAVisit/{tradeeId}/{When}/{Where}
 
 
 ***
-## Request a Callback ##
-
-HTTP POST /RequestACallBack/{tradeeId}/{userId}/{contactNumber}/{callBackTime}
-
-Example 
-`http://www.mexuz.com:8080/Tradiz/api/RequestACallBack/1/2/0416587458/today-any-time`
-
 
 
 
@@ -289,73 +247,10 @@ Example
 
 
 
-## Introduce ##
-
-HTTP POST <app server>/Introduce/{who}/{toWhom}/{introducer}/{subject}
-
-Example 
-`http://www.mexuz.com:8080/Tradiz/api/Introduce/1/5/3/Talk about job id 5`
-
-## Get Booked Time ##
-This shows all booked times for tradee number = 1 
-
-`HTTP GET /GetBookedTimes/{tradeeId}/{date}`
-
-
-Example : 
-
-`http://mexuz.com:8080/Tradiz/api/GetBookedTimes/1/*`
-
-
-***
-## Register Application for Notification ##
-This method is to be called first time when app runs on the device and it needs to pass application token key & UUID to the server so that we can send notifications to the app.
-
-POST to <application path > /RegisterDeviceToken/{token}/{uuid}
-
-example : 
-
-`http://www.mexuz.com:8080/Tradiz/api/RegisterDeviceToken/4334c3w43cesserwsdfdsradsgdsdgdg/d4353532535`
-
-
-To test see if notification is working , please call this GET api through the browser, ActionKey is a key to link user back to the record in app . 
-
-HTTP POST <app server>/SendPushNotification/{userId}/{actionKey}/{badge}/{message}
-
-example is:
-
-`http://www.mexuz.com:8080/Tradiz/api/SendPushNotification/1/JobId_1/1/You got new quote request`
-
-
-***
-## Share Job Details With ##
-
-`HTTP POST /ShareJobWith/{jobId}/{tradeeId}"
-
- Example : 
-`http://www.mexuz.com:8080/Tradiz/api/ShareJobWith/1/1`
 
 
 
 
-***
-
-## Get Booked Dates : ##
-
-This shows all booked dates for user 
-
-`HTTP GET <server>/GetBookedDates/{tradeeId}/`
-
-Example:
-`http://mexuz.com:8080/Tradiz/api/GetBookedDates/1`
-
-
-***
-## Book Tradees time ##
-` HTTP POST <server>/BookeTradeesTime/{TradeeId}/{date}/{fromTime}/{toTime}`
-
-Example 
-POST to HTTP://www.mexuz.com:8080/Tradiz/api/BookeTradeesTime/1/2017-03-03/8:30/12:30
 
 
 ## Get Jobs ##
@@ -446,109 +341,6 @@ Example:
 
 ***
 
-## Upsert a Tradee ##
-
-HTTP POST to <application URL > /UpsertTradee/{TradeeId}|new
-
-this method will update or insert a tradee , if TradeId=new it will create new record , if TradeeId is existing integer number , it will update that record,  if TradeId is invalid tradeeId , it won't do anything . 
-
-You need to post message payload in json form of key values from below elements : 
-
-
-    {
-     "FullName": " Enter full name for tradee in string ",
-     "ABN":" enter ABN number for tradee in string" ,
-     "Email":"Email address for tradee in string ",
-     "ImageURL":" a valid URL to an existing image , you need to use upload method to upload image and get the URL first",
-     "ImageURL2":" second image url for tradee ",
-     "ImageURL3":" third image url for tradee ",
-     "ImageURL4":" Forth Image url for tradee " ,
-     "BusinessName":"Business name for tradee",
-     "Phone":"a valid phone number for tradee as string ",
-     "Mobile":"a valid mobile number as string",
-     "Keywords":"keywords of what tradee is working on separated by comma as string " ,
-     "Address":" address for tradee as string ",
-     "Postcode":" Postcode for tradee as string ",
-     "Suburb":" A valid suburb name for tradee's address as string ",
-     "State":"Valid state name for address as string ",
-     "Country":" valid country 2 characters , if you don't provide it will be 'AU' for Australia as default value ",
-     "CurrentLat":"Current Latitude of the trader in Double , this value needs to be update every time trader logs in or    
-       every 20 minute on the background",
-     "CurrentLong":"Current Longitude of the trader in Double , this value needs to be updated every time trader logs in or 
-       ever 20 minute when app is running on the background",
-     "LastLoginDate":" Last time tradee runs the app, this value has to be updated every time tradee is using app, value is 
-        in DateTime format like 2005-12-05 10:00:00",
-     "MembershipStatus":"this is an integer showing status of the membership for active tradees its 1, for inactive 
-         tradees -1 ,  if tradee just been created but not active its 0 ",
-     "Rank":" Rank of a tradee a integer number between 0 -5 " ,
-     "Rate":" Hourly rate of a tradee is an integer number ",
-     "Availability":" is a integer number showing first day when tradee is free, 0 is now , 1 is tomorrow , etc",
-     "NumberOfJobs":" Number of jobs which tradee has completed ",
-     "PositiveFeedbacks":" number of positive feed-backs tradee is received" ,
-     "NegativeFeedbacks":" number of negative feed-backs tradee is received",
-     "NeutralFeedbacks":" number of negative feed-backs tradee is received",
-     "CurrentSuburb":" Current suburb where tradee is working mapped from his current lat,long through /GetSuburbName 
-       Service",
-     "DeviceType" :" Device type of user as string " ,
-     "UUID" :" Device Unique Identifier"
-     }
-
-
-
-Example below shows how to update tradee ID =123 
-
-
-http://www.mexuz.com:8080/Tradiz/api/UpsertTradee/123
-   {
-     "FullName": " Yousef Hosseini",
-     "ABN":"1234" ,
-     "Email":"uozef1@me.com",
-     "ImageURL":"https://addons.cdn.mozilla.net/user-media/userpics/1/1858/1858053.png?modified=1480043415",
-     "ImageURL2":"https://addons.cdn.mozilla.net/user-media/userpics/1/1858/1858053.png?modified=1480043415",
-     "ImageURL3":"https://addons.cdn.mozilla.net/user-media/userpics/1/1858/1858053.png?modified=1480043415",
-     "ImageURL4":"https://addons.cdn.mozilla.net/user-media/userpics/1/1858/1858053.png?modified=1480043415" ,
-     "BusinessName":"Caspian Painting",
-     "Phone":"80203033",
-     "Mobile":"0416587458",
-     "Keywords":"Painting, Painter, Paint , Decoration , Internal design" ,
-     "Address":"B206/6-14 Dumaresq St",
-     "Postcode":"2073",
-     "Suburb":"Gordon",
-     "State":"NSW",
-     "Country":"AU",
-     "CurrentLat":132.1123,
-     "CurrentLong":151.2223,
-     "LastLoginDate":"2017-12-05 10:00:00",
-     "MembershipStatus":0,
-     "Rank":4 ,
-     "Rate":700,
-     "Availability":0,
-     "NumberOfJobs":0,
-     "PositiveFeedbacks":20 ,
-     "NegativeFeedbacks":20,
-     "NeutralFeedbacks":10,
-     "CurrentSuburb":"Pymble",
-     "DeviceType" :" Android 10",
-     "UUID" :"AC7FE0B7-4E03-4C8A-A117-6180971E9C57" 
-   }
-
-
-for updating tradee id=4 lat and long you can go 
-
-http://www.mexuz.com:8080/Tradiz/api/UpsertTradee/4
-
-   {
-     "CurrentLat":123,
-     "CurrentLong":151.1
-   }
-
-
-
-
-
-***
-
-Upload Image Multipart to server : 
 
 HTTP POST to /upload"
 Please note that you need to encrypt your stream into "multipart/form-data" for server to accept the file . 
@@ -576,19 +368,6 @@ Return is the URL to the uploaded resource ( image )
 
 
 
-
-
-***
-
-## Get Work History  ##
-
-http://www.mexuz.com:8080/Tradiz/api/GetWorkHistory/{tadeeId}
-
-`Example `
-`http://www.mexuz.com:8080/Tradiz/api/GetWorkHistory/1`
-
-
-This will return all awarded jobs to the specified tradee sorted by project start date .
 
 
 
