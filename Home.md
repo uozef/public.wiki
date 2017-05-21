@@ -122,49 +122,14 @@ Example :
 {Job Description should be posted as message payload}`
 
 
+##
+HTTP POST <App server >/SendInvoice/{invoiceID}
+##
 
-## Register a user or tradesman ##
+HTTP GET <App server >/GetInvoice/{invoiceId}
+##
 
-HTTP POST 
-`https://mexuz.com:8443/Tradiz/api/Register`
-
-`{
-"CCNumber":"4242424242424242",
-  "ExpiryMonth":"01",
-    "ExpiryYear":2018,
-     "CVC":"200",
-      "IsTradesman":"True",
-	"FullName":"Test user 2",
-	 "ABN":"132323232",
-	  "Email":"test2@gmail.com",
-	  "Address":"22 Reynolds St, Pymble",
-	  "Postcode":"2073",
-	  "Suburb":"Pymble",
-	  "State":"NSW",
-	  "Country":"AU",
-	  "CurrentLat":131.11,
-	  "CurrentLong":151.1,
-          "Password":"@aynpass",
-          "Keywords":"comma seperated keywords",
-          "ImageURL":"This is user profile pic",
-          "ImageURL2":"This is another image ",
-          "LogoURL":"This is Logo URL for Trademan users "
-          "CurrentLat":131.11,
-          "CurrentLong":151.11,
-          "UUID":"Device UUID" ,
-          "DeviceType":"phone type and version of IOS or Android",
-          "ProfileDescription":" Text Description for the user profile " ,
-          "Mobile":" mobile number of the user" , 
-          "Phone":" Phone number of the user or contact number of the business " ,
-          "BusinessName"," Business Name for Tradesmen " 
-}
-`
-
-Please note , if you set "isTradesman":false , this user won't be listed in the app , however if you set this to true , then user should provide a valid credit card and will commit to monthly plan . This method should be called in HTTPS mode .
-
-
-
-
+##
 ## Get Feedback Summary ## 
 HTTP GET <App server >/GetFeedbackSummary/{tradeeId}
 
