@@ -1,6 +1,16 @@
 Welcome to the Tradiz wiki!
 # APIs #
 
+## GET Trades Profile 
+`http://mexuz.com:8080/Tradiz/api/GetProfile/{tradeeId}`
+
+Example
+
+`http://mexuz.com:8080/Tradiz/api/GetProfile/1`
+
+
+
+## End Updates ###
 
 
 ## GET My Submitted Quotes ## 
