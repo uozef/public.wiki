@@ -2,7 +2,7 @@ Welcome to the Tradiz wiki!
 # APIs #
 
 ## GET Trades Profile 
-`http://mexuz.com:8080/Tradiz/api/GetProfile/{tradeeId}`
+`HTTP GET <server>/GetProfile/{tradeeId}`
 
 Example
 
